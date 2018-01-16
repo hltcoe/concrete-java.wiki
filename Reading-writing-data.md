@@ -33,7 +33,7 @@ Path output = Paths.get("to/your/output");
 try (OutputStream os = Files.newOutputStream(output);
     BufferedOutputStream bout = new BufferedOutputStream(os);
     GzipCompressorOutputStream gout = new GzipCompressorOutputStream(bout);
-    TarArchiver arch = this.ingesterParams.getArchiver();) {
+    TarArchiver arch = new TarArchiver(gout);) {
   Communication thatYouMade = ...
   arch.addEntry(new ArchivableCommunication(thatYouMade));
 }
